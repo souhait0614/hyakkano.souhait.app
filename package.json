@@ -38,7 +38,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@taiyme/eslint-config": "1.0.1",
     "@types/canvas-confetti": "1.9.0",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@typescript-eslint/parser": "8.74.0",
     "concurrently": "10.0.7",
     "eslint": "9.39.5",
@@ -65,5 +65,5 @@
     "vite": "8.4.0",
     "wrangler": "4.168.0"
   },
-  "packageManager": "pnpm@12.22.0"
+  "packageManager": "pnpm@12.23.0"
 }
