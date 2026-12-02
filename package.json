@@ -41,7 +41,7 @@
     "@types/node": "26.6.11",
     "@typescript-eslint/parser": "8.74.0",
     "concurrently": "10.0.7",
-    "eslint": "9.39.5",
+    "eslint": "10.16.0",
     "eslint-config-flat-gitignore": "2.4.0",
     "eslint-plugin-astro": "3.2.2",
     "eslint-plugin-better-tailwindcss": "4.11.0",
