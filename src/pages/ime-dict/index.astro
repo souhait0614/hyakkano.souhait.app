@@ -1,5 +1,5 @@
 ---
-import { TITLE_SPINOFF } from '@data/meta';
+import { JUMP_PLUS_RELEASE_MAIN_CHAPTER, JUMP_PLUS_RELEASE_SPINOFF_CHAPTER, TITLE_SPINOFF } from '@data/meta';
 
 import IconDownload from '@/components/icons/IconDownload.svelte';
 import IconList from '@/components/icons/IconList.svelte';
@@ -11,7 +11,7 @@ import { SITE_CREATOR_SITE_URL } from '@/constants/site';
 import { IME_DICT_FILE_VARIANTS, createImeDictDownloadHref, createImeDictPreviewHref } from '@/features/ime-dict/downloadLinks';
 import GenerateOptionsTable from '@/features/ime-dict/GenerateOptionsTable.astro';
 import ImeDictForm from '@/features/ime-dict/ImeDictForm.svelte';
-import { GENERATE_OPTIONS_COMICS_COMMONS, GENERATE_OPTIONS_YOUNG_JUMP_ALL, getLatestImeDictReleasedData } from '@/features/ime-dict/pageData';
+import { GENERATE_OPTIONS_COMICS_COMMONS, GENERATE_OPTIONS_JUMP_PLUS_COMMONS, GENERATE_OPTIONS_YOUNG_JUMP_ALL, getLatestImeDictReleasedData } from '@/features/ime-dict/pageData';
 import { formatUpdateLogDate, IME_DICT_UPDATE_LOGS } from '@/features/ime-dict/updateLogs';
 import Layout from '@/layouts/Layout.astro';
 
@@ -78,6 +78,60 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
             align='center'
             icon={IconList}
             to={createImeDictPreviewHref(GENERATE_OPTIONS_COMICS_COMMONS)}
+            label='内容を表示'
+          />
+        </div>
+      </section>
+      <section class='flex flex-col gap-2 card-outlined'>
+        <h3>少年ジャンプ＋{JUMP_PLUS_RELEASE_MAIN_CHAPTER}話までの主要+αな用語</h3>
+        <table class='block text-sm'>
+          <tbody class='contents'>
+            <tr class='flex'>
+              <th class={`
+                block w-min whitespace-nowrap
+                after:content-[":"]
+              `}
+              >本編
+              </th>
+              <td class='block'>
+                {JUMP_PLUS_RELEASE_MAIN_CHAPTER}話
+              </td>
+            </tr>
+            <tr class='flex'>
+              <th class={`
+                block w-min whitespace-nowrap
+                after:content-[":"]
+              `}
+              >{TITLE_SPINOFF}
+              </th>
+              <td class='block'>
+                {JUMP_PLUS_RELEASE_SPINOFF_CHAPTER}話
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <GenerateOptionsTable generateOptions={GENERATE_OPTIONS_JUMP_PLUS_COMMONS} />
+        <div class={`
+          flex flex-row flex-wrap justify-center
+          *:w-1/2
+          max-sm:*:w-full
+        `}
+        >
+          {IME_DICT_FILE_VARIANTS.map((variant) => (
+            <LinkButton
+              download
+              prefetch={false}
+              align='center'
+              icon={IconDownload}
+              href={createImeDictDownloadHref(variant.path, GENERATE_OPTIONS_JUMP_PLUS_COMMONS)}
+              label={variant.label}
+            />
+          ))}
+          <LinkButton
+            prefetch={false}
+            align='center'
+            icon={IconList}
+            to={createImeDictPreviewHref(GENERATE_OPTIONS_JUMP_PLUS_COMMONS)}
             label='内容を表示'
           />
         </div>
