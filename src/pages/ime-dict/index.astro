@@ -1,5 +1,5 @@
 ---
-import { JUMP_PLUS_RELEASE_MAIN_CHAPTER, JUMP_PLUS_RELEASE_SPINOFF_CHAPTER, TITLE_SPINOFF } from '@data/meta';
+import { TITLE_SPINOFF } from '@data/meta';
 
 import IconDownload from '@/components/icons/IconDownload.svelte';
 import IconList from '@/components/icons/IconList.svelte';
@@ -83,7 +83,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
         </div>
       </section>
       <section class='flex flex-col gap-2 card-outlined'>
-        <h3>少年ジャンプ＋{JUMP_PLUS_RELEASE_MAIN_CHAPTER}話までの主要+αな用語</h3>
+        <h3>少年ジャンプ＋{latestReleasedData.jumpPlusMainChapter}話までの主要+αな用語</h3>
         <table class='block text-sm'>
           <tbody class='contents'>
             <tr class='flex'>
@@ -94,7 +94,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
               >本編
               </th>
               <td class='block'>
-                {JUMP_PLUS_RELEASE_MAIN_CHAPTER}話
+                {latestReleasedData.jumpPlusMainChapter}話
               </td>
             </tr>
             <tr class='flex'>
@@ -105,7 +105,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
               >{TITLE_SPINOFF}
               </th>
               <td class='block'>
-                {JUMP_PLUS_RELEASE_SPINOFF_CHAPTER}話
+                {latestReleasedData.jumpPlusSpinoffChapter}話
               </td>
             </tr>
           </tbody>
