@@ -38,7 +38,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@taiyme/eslint-config": "1.0.1",
     "@types/canvas-confetti": "1.9.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@typescript-eslint/parser": "8.75.0",
     "concurrently": "10.1.0",
     "eslint": "9.39.5",
