@@ -17,12 +17,12 @@
     "format": "eslint --fix . && stylelint --fix ."
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.10",
-    "@astrojs/svelte": "9.1.6",
+    "@astrojs/cloudflare": "14.4.11",
+    "@astrojs/svelte": "9.1.7",
     "@date-fns/tz": "1.5.0",
     "@tanstack/svelte-table": "9.3.2",
     "@tanstack/table-core": "9.3.1",
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "canvas-confetti": "1.9.4",
     "clsx": "2.1.1",
     "date-fns": "4.4.0",
