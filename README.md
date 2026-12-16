@@ -13,20 +13,31 @@
 
 ## GitHub Secrets
 
-Google Calendar 同期ワークフローで使用するSecrets:
+Google Calendar 同期ワークフロー・恋太郎ファミリー名前一覧アップロードワークフローで使用するSecrets:
 
 | Secret名                     | 説明                                    |
 | ---------------------------- | --------------------------------------- |
 | `GOOGLE_SERVICE_ACCOUNT_KEY` | Google Cloud サービスアカウントのJSON鍵 |
+| `CLOUDFLARE_API_TOKEN`       | R2へのオブジェクト書き込み権限を持つAPIトークン |
 
 ## GitHub Variables
 
-Google Calendar 同期ワークフローで使用するVariables:
+Google Calendar 同期ワークフロー・恋太郎ファミリー名前一覧アップロードワークフローで使用するVariables:
 
-| 変数名                | 説明                                                            |
-| --------------------- | --------------------------------------------------------------- |
-| `SITE_HOSTNAME`       | サイトのホスト名                                                |
-| `GOOGLE_CALENDAR_IDS` | `releasedLevel_type` をキーとしたカレンダーIDのJSONオブジェクト |
+| 変数名                   | 説明                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| `SITE_HOSTNAME`          | サイトのホスト名                                                                             |
+| `GOOGLE_CALENDAR_IDS`    | `releasedLevel_type` をキーとしたカレンダーIDのJSONオブジェクト                              |
+| `CLOUDFLARE_ACCOUNT_ID`  | CloudflareアカウントID                                                                       |
+| `R2_BUCKET_NAME`         | 恋太郎ファミリー名前一覧のテキストファイルを格納するR2バケット名（例: `yomutalk-assets`）     |
+| `R2_UPLOAD_PATH`         | R2バケット内のアップロード先パス（例: `novel/aozora-text`）                                  |
+
+恋太郎ファミリー名前一覧ワークフロー([.github/workflows/sync-yomutalk-rentaro-family-names.yaml](.github/workflows/sync-yomutalk-rentaro-family-names.yaml))は、`data/characters/**` または `data/meta.ts` の変更を契機に登場範囲別のテキストファイルを生成し、`R2_BUCKET_NAME` バケットの `R2_UPLOAD_PATH` 配下へ以下のファイル名で配置します。
+
+- `rentaro-family-names-anime.txt`
+- `rentaro-family-names-comics.txt`
+- `rentaro-family-names-jump-plus.txt`
+- `rentaro-family-names-young-jump.txt`
 
 ### GOOGLE_CALENDAR_IDS の例
 
