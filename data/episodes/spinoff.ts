@@ -84,8 +84,7 @@ const spinoffEpisodesEntries = [
     workId: 'work_spinoff_rentaro_family_no_family_no_nichijou',
     label: '第14話',
     title: 'もみ離れとかパワーだどとか',
-    // 少年ジャンプ＋未公開のため undefined
-    publishedAt: undefined,
+    publishedAt: [2026, 12, 31],
   }],
 ] as const satisfies DataEntries<EpisodeIdBase<'spinoff'>, Episode>;
 
