@@ -1,0 +1,137 @@
+name: Sync Episodes
+
+on:
+  schedule:
+    # JST 00:00 (UTC 15:00)
+    - cron: '0 15 * * *'
+    # JST 00:10 fallback (UTC 15:10)
+    - cron: '10 15 * * *'
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync episode data and open/update PR
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup tools
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+
+      - name: Configure git authentication
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: gh auth setup-git
+
+      - name: Resolve branch
+        id: branch
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t prs < <(gh pr list --state open --limit 100 --json headRefName --jq '.[].headRefName' | grep '^automation/episodes-' || true)
+          if [ "${#prs[@]}" -gt 1 ]; then
+            echo "Multiple open automation PRs found: ${prs[*]}" >&2
+            exit 1
+          fi
+          if [ "${#prs[@]}" -eq 1 ]; then
+            branch="${prs[0]}"
+            existing=true
+          else
+            branch="automation/episodes-$(TZ=Asia/Tokyo date +%Y%m%d)-${GITHUB_RUN_ID}"
+            existing=false
+          fi
+          echo "branch=${branch}" >> "$GITHUB_OUTPUT"
+          echo "existing=${existing}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare branch
+        run: |
+          set -euo pipefail
+          branch="${{ steps.branch.outputs.branch }}"
+          if [ "${{ steps.branch.outputs.existing }}" = "true" ]; then
+            git fetch origin "$branch"
+            git checkout -B "$branch" "origin/$branch"
+          else
+            git checkout -B "$branch" origin/main
+          fi
+
+      - name: Sync episodes
+        run: pnpm tsx scripts/sync-episodes.ts
+
+      - name: Check changes
+        id: changes
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          pnpm lint:typescript
+          pnpm exec eslint data/episodes/main.ts data/episodes/spinoff.ts
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git config user.name "${{ steps.app-token.outputs.app-slug }}[bot]"
+          git config user.email "${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com"
+          git add data/episodes/main.ts data/episodes/spinoff.ts
+          git commit -m "話データを自動更新"
+          git push origin "HEAD:${{ steps.branch.outputs.branch }}"
+
+      - name: Create pull request
+        if: steps.branch.outputs.existing == 'false' && steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "ヤンジャン＋・少年ジャンプ＋の更新を反映しました。"
+            echo
+            echo "このPRブランチで該当話の用語追加などの作業・コミットを行い、PRを取り込んでください。"
+            echo
+            echo "変更内容:"
+            echo '```'
+            git diff --stat origin/main...HEAD
+            echo '```'
+          } > /tmp/episode-sync-pr-body.md
+          gh pr create \
+            --base main \
+            --head "${{ steps.branch.outputs.branch }}" \
+            --title "[自動更新] 話データ" \
+            --body-file /tmp/episode-sync-pr-body.md
