@@ -269,5 +269,6 @@ const updateLogs: UpdateLog[] = [
 - **番外編の参照**: 小数点表記だった番外編は `episode_main_extra_*` として登録し、登場話として参照する（例: 第41.5話 → `episode_main_extra_5`）。
 - **公開日**: `Episode.publishedAt` は少年ジャンプ＋の公開日。未公開の話は `undefined` にする。ジャンプ＋公開判定は当面この有無で行うため、未公開話を追加するときは `publishedAt` を入れない。
 - **話数表記**: `Episode.label` / `Volume.label` / `AnimeEpisode.label` は表示用の任意文字列（例: `第1話`, `番外編`, `第1巻`, `第1期`）。数値に変換できることを前提にしない。
+- **自動更新PR**: 話データの自動更新PR（`automation/episodes-*`）が開いている場合は、そのPRブランチで該当話の用語・キャラクターを追加してコミットし、PRを取り込む。
 - **重複ID**: データの公開には `defineEntries` を使用する。同じコレクション内でIDが重複すると実行時にエラーになる。
 - **型安全性**: ファイル末尾の `as const satisfies DataEntries<...>` により、TypeScriptが構造エラーを検出する。
