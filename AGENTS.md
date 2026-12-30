@@ -7,13 +7,13 @@
 
 ## 技術スタック
 
-- **フレームワーク**: [Astro](https://astro.build/) 7 (SSG + 必要箇所のみオンデマンドレンダリング)
-- **UI**: [Svelte 5](https://svelte.dev/) アイランド (`$state` / `$derived` / `$props` のルーンを使用)
-- **ビルド**: Vite 8
-- **言語**: TypeScript 6 (`strict`, `noUncheckedIndexedAccess`)
-- **スタイリング**: Tailwind CSS v4 + tailwind-variants + clsx
-- **パッケージマネージャー**: pnpm 12 ([mise](https://mise.jdx.dev/) で管理)
-- **Node.js**: 26 ([mise](https://mise.jdx.dev/) で管理)
+- フレームワーク: [Astro](https://astro.build/) 7 (SSG + 必要箇所のみオンデマンドレンダリング)
+- UI: [Svelte 5](https://svelte.dev/) アイランド (`$state` / `$derived` / `$props` のルーンを使用)
+- ビルド: Vite 8
+- 言語: TypeScript 6 (`strict`, `noUncheckedIndexedAccess`)
+- スタイリング: Tailwind CSS v4 + tailwind-variants + clsx
+- パッケージマネージャー: pnpm 12 ([mise](https://mise.jdx.dev/) で管理)
+- Node.js: 26 ([mise](https://mise.jdx.dev/) で管理)
 
 ## コマンド
 
@@ -79,9 +79,9 @@ data/               # アプリケーションデータ (キャラクター、�
 - 話数表記は表示用の `label` (例: `第1話`, `番外編`) で管理し、数値の話数は持たない
 - `DateOnly` は `[year, month, day]`。公開日が未確定の話は `publishedAt: undefined`
 - ジャンプ＋公開判定は当面 `Episode.publishedAt` の有無で行う（公開範囲の管理方法は別途見直す予定）
-- 話データは `.github/workflows/sync-episodes.yaml` が毎日 JST 0:00 頃に自動更新し、`automation/episodes-*` ブランチのPRを作成・更新する
-- 話の用語・キャラクターを追加する場合は、その自動更新PRブランチで作業・コミットしてPRを取り込む
-- 自動更新は新規話の追加と `publishedAt` 未設定話の補完のみ行い、既存のタイトル・話数表記は上書きしない
+- 話データは `.github/workflows/sync-episodes.yaml` が毎日 JST 0:00 頃に自動更新し、`automation/episodes-*` ブランチのPRを作成または更新する
+- 話の用語やキャラクターを追加する場合は、その自動更新PRブランチで作業してコミットし、PRを取り込む
+- 自動更新は新規話の追加と、`publishedAt` が未設定の話の補完のみ行い、既存のタイトルと話数表記は上書きしない
 - 自動更新ワークフローは GitHub App のインストールトークンを使用する。Repository variable `GH_APP_CLIENT_ID` と secret `GH_APP_PRIVATE_KEY` が必要
 - GitHub App には Contents: Read and write、Pull requests: Read and write の権限を付与する
 
@@ -94,7 +94,7 @@ data/               # アプリケーションデータ (キャラクター、�
 
 ## Git Hooks (Lefthook)
 
-pre-commit で自動実行:
+pre-commit で次を自動実行する。
 
 - ESLint: ステージされた `*.{js,mjs,ts,tsx,astro,svelte}`
 - Stylelint: ステージされた `*.{css,scss}`
