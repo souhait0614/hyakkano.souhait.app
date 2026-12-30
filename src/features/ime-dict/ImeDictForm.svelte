@@ -56,10 +56,10 @@
   ] as const satisfies (keyof Omit<ImeDictGenerateOptionsInput, 'releasedLevel' | 'characterRentaro' | 'characterGirlfriends' | 'characterAuthors' | 'characterCircletLoveStory' | 'characterGoriraAlliance' | 'characterJurassicHighSchoolBaseballTeam' | 'characterPeppePentaro' | 'characterOthers'>)[];
 
   const releasedLevelFilterOptions = $derived([
-    { label: latestAnimeEpisode !== null ? `${releasedLevelLabels.anime} (${latestAnimeSeason}${latestAnimeEpisode}および${latestAnimeSeason}発表済み用語まで)` : `${releasedLevelLabels.anime} (${latestAnimeSeason}発表済み用語まで)`, value: ReleasedLevel.anime },
+    { label: latestAnimeEpisode !== null ? `${releasedLevelLabels.anime} (${latestAnimeSeason}${latestAnimeEpisode}および${latestAnimeSeason}発表済みの用語まで)` : `${releasedLevelLabels.anime} (${latestAnimeSeason}発表済みの用語まで)`, value: ReleasedLevel.anime },
     { label: `${releasedLevelLabels.comics} (${latestComicsVolume}まで)`, value: ReleasedLevel.comics },
-    { label: `${releasedLevelLabels.jumpPlus} (本編${latestJumpPlusMainChapter}, ${TITLE_SPINOFF} ${latestJumpPlusSpinoffChapter}まで)`, value: ReleasedLevel.jumpPlus },
-    { label: `${releasedLevelLabels.youngJump} (本編${latestYoungJumpMainChapter}, ${TITLE_SPINOFF} ${latestYoungJumpSpinoffChapter}まで)`, value: ReleasedLevel.youngJump },
+    { label: `${releasedLevelLabels.jumpPlus} (本編${latestJumpPlusMainChapter}、${TITLE_SPINOFF} ${latestJumpPlusSpinoffChapter}まで)`, value: ReleasedLevel.jumpPlus },
+    { label: `${releasedLevelLabels.youngJump} (本編${latestYoungJumpMainChapter}、${TITLE_SPINOFF} ${latestYoungJumpSpinoffChapter}まで)`, value: ReleasedLevel.youngJump },
   ] satisfies { label: string; value: ReleasedLevel; }[]);
 
   /**

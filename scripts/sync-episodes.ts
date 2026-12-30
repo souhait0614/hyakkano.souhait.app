@@ -445,7 +445,7 @@ async function main(): Promise<void> {
   console.log(summaries.join('\n'));
 
   if (DRY_RUN) {
-    console.log('--dry-run のためファイルは書き込みません');
+    console.log('--dry-run のためファイルに書き込みません');
     return;
   }
 

@@ -3,7 +3,7 @@ import { SITE_NAME } from '@/constants/site';
 
 export const HOME_METADATA = {
   title: SITE_NAME,
-  description: '100カノ関連の何かを作ったら置く場所です',
+  description: '100カノに関連するものを作ったら置く場所です',
 } as const satisfies Metadata;
 
 export const BIRTHDAY_METADATA = {
@@ -16,7 +16,7 @@ export const BIRTHDAY_METADATA = {
 
 export const IME_DICT_METADATA = {
   title: 'IMEユーザー辞書',
-  description: '大量に存在する入力が大変なキャラクターの名前や一部の用語をユーザー辞書としてインポート',
+  description: '数が多く、入力が大変なキャラクターの名前や一部の用語を、ユーザー辞書としてインポートできます',
 } as const satisfies Metadata;
 
 export const IME_DICT_PREVIEW_METADATA = {
@@ -26,12 +26,12 @@ export const IME_DICT_PREVIEW_METADATA = {
 
 export const PRIVACY_METADATA = {
   title: 'プライバシーポリシー',
-  description: `${SITE_NAME}の個人情報の取扱いに関して掲載しています。`,
+  description: `${SITE_NAME}の個人情報の取扱いについて掲載しています。`,
 } as const satisfies Metadata;
 
 export const YOMUTALK_PLUS_METADATA = {
   title: 'よむとーく＋',
-  description: 'あのテキスト読み上げアプリっぽいWebアプリ',
+  description: '作中に登場するテキスト読み上げアプリを再現したWebアプリ',
   ogImageUrl: '/images/yomutalk-plus/icon.png',
   ogImageAlt: 'よむとーく＋のアイコン',
   ogImageType: 'image/png',

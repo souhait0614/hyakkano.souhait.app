@@ -31,7 +31,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
       <h2>このページについて</h2>
       <p>キャラクターの名前や一部の用語をユーザー辞書としてインポートできる形式でダウンロードできます。</p>
       <p>Microsoft IME、Google IME(Mozc/Google 日本語入力/Gboard)、Apple IME(macOS)に対応しています。</p>
-      <p>ユーザー辞書のインポートが行えない環境(iOSなど)でも辞書の内容を表示することで手動で登録を行うことができます。</p>
+      <p>ユーザー辞書のインポートができない環境(iOSなど)でも、辞書の内容を表示して手動で登録できます。</p>
     </section>
     <section class='flex flex-col gap-2 card'>
       <h2>更新履歴</h2>
@@ -48,12 +48,12 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
           );
         })}
       </ul>
-      <p class='text-sm'>更新されたファイルを再度インポートすることで更新分のみを取り込むことができます。</p>
-      <p class='text-sm'>語句や読みが修正された場合、お手数ですが該当する修正前の登録内容を削除の上、再度インポートしてください。</p>
+      <p class='text-sm'>更新されたファイルを再度インポートすると、更新分のみを取り込むことができます。</p>
+      <p class='text-sm'>語句や読みが修正された場合、お手数ですが該当する修正前の登録内容を削除してから、再度インポートしてください。</p>
     </section>
     <section class='flex flex-col gap-2 card'>
       <h2>ダウンロード</h2>
-      <p>含まれる用語の範囲や種類が異なるいくつかのバリエーションを用意しています。</p>
+      <p>用語の範囲や種類が異なるいくつかのバリエーションを用意しています。</p>
       <section class='flex flex-col gap-2 card-outlined'>
         <h3>コミックス{latestReleasedData.comicsVolume}までの主要な用語</h3>
         <GenerateOptionsTable generateOptions={GENERATE_OPTIONS_COMICS_COMMONS} />
@@ -210,9 +210,9 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
       <h2>注意事項</h2>
       <section class='contents'>
         <h3>辞書に含まれる用語について</h3>
-        <p>漫画版（{TITLE_SPINOFF}含む）およびTVアニメ版に登場するキャラクター名および一部の用語を収録しています。</p>
+        <p>漫画版（{TITLE_SPINOFF}を含む）とTVアニメ版に登場するキャラクター名と一部の用語を収録しています。</p>
         <p>キャラクター名は各種媒体で姿と名前の両方が描写されているもののみを収録しています。</p>
-        <p>先行で姿のみが描写され、後に名前が描写されたキャラクターについては、姿が描写された話数を登場話数として登録しています。</p>
+        <p>先に姿のみが描写され、後に名前が描写されたキャラクターについては、姿が描写された話数を登場話数として登録しています。</p>
         <p>公式の情報をもとに作成していますが、誤りが含まれる可能性があります。</p>
         <p>
           辞書内容に関するお問い合わせは、メール（<LinkEmail user='me' domain='souhait.me' />）または
