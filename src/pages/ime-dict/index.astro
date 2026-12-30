@@ -55,7 +55,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
       <h2>ダウンロード</h2>
       <p>含まれる用語の範囲や種類が異なるいくつかのバリエーションを用意しています。</p>
       <section class='flex flex-col gap-2 card-outlined'>
-        <h3>コミックス{latestReleasedData.comicsVolume}巻までの主要な用語</h3>
+        <h3>コミックス{latestReleasedData.comicsVolume}までの主要な用語</h3>
         <GenerateOptionsTable generateOptions={GENERATE_OPTIONS_COMICS_COMMONS} />
         <div class={`
           flex flex-row flex-wrap justify-center
@@ -83,7 +83,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
         </div>
       </section>
       <section class='flex flex-col gap-2 card-outlined'>
-        <h3>少年ジャンプ＋{latestReleasedData.jumpPlusMainChapter}話までの主要+αな用語</h3>
+        <h3>少年ジャンプ＋{latestReleasedData.jumpPlusMainChapter}までの主要+αな用語</h3>
         <table class='block text-sm'>
           <tbody class='contents'>
             <tr class='flex'>
@@ -94,7 +94,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
               >本編
               </th>
               <td class='block'>
-                {latestReleasedData.jumpPlusMainChapter}話
+                {latestReleasedData.jumpPlusMainChapter}
               </td>
             </tr>
             <tr class='flex'>
@@ -105,7 +105,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
               >{TITLE_SPINOFF}
               </th>
               <td class='block'>
-                {latestReleasedData.jumpPlusSpinoffChapter}話
+                {latestReleasedData.jumpPlusSpinoffChapter}
               </td>
             </tr>
           </tbody>
@@ -148,7 +148,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
               >本編
               </th>
               <td class='block'>
-                {latestReleasedData.youngJumpMainChapter}話
+                {latestReleasedData.youngJumpMainChapter}
               </td>
             </tr>
             <tr class='flex'>
@@ -159,7 +159,7 @@ const updateLogs = [...IME_DICT_UPDATE_LOGS].sort((a, b) => {
               >{TITLE_SPINOFF}
               </th>
               <td class='block'>
-                {latestReleasedData.youngJumpSpinoffChapter}話
+                {latestReleasedData.youngJumpSpinoffChapter}
               </td>
             </tr>
           </tbody>

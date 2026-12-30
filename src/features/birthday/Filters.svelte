@@ -1,43 +1,24 @@
 <script lang="ts">
   import { ReleasedLevel } from '@/types/ReleasedLevel';
+  import type { LatestReleasedData } from '@/types/LatestReleasedData';
 
   import type { BirthdayCharacterType } from './types';
   import { getBirthdayState } from './state.svelte';
 
+  type Props = {
+    latestReleasedData: LatestReleasedData;
+  };
+
+  let { latestReleasedData }: Props = $props();
+
   const state = getBirthdayState();
 
-  const releasedLevelFilterOptions = $derived.by(() => {
-    let animeSeason = 0;
-    let comicsVolume = 0;
-    let jumpPlusEpisode = 0;
-    let youngJumpVolume = 0;
-    for (const character of state.characters) {
-      if (character.releasedLevel === ReleasedLevel.anime) {
-        if (!animeSeason || character.releaseAnimeSeason > animeSeason) {
-          animeSeason = character.releaseAnimeSeason;
-        }
-      } else if (character.releasedLevel === ReleasedLevel.comics) {
-        if (!comicsVolume || character.releaseOriginalComicsVolume > comicsVolume) {
-          comicsVolume = character.releaseOriginalComicsVolume;
-        }
-      } else if (character.releasedLevel === ReleasedLevel.jumpPlus || character.releasedLevel === ReleasedLevel.youngJump) {
-        if (!youngJumpVolume || character.releaseOriginalChapter > youngJumpVolume) {
-          youngJumpVolume = character.releaseOriginalChapter;
-        }
-        if (character.releasedLevel === ReleasedLevel.jumpPlus) {
-          if (!jumpPlusEpisode || character.releaseOriginalChapter > jumpPlusEpisode) {
-            jumpPlusEpisode = character.releaseOriginalChapter;
-          }
-        }
-      }
-    }
-    return [
-      { label: `TVアニメ登場キャラ (~${animeSeason}期)`, value: ReleasedLevel.anime },
-      { label: `コミックス登場キャラ (~${comicsVolume}巻)`, value: ReleasedLevel.comics },
-      { label: `少年ジャンプ＋登場キャラ (~${jumpPlusEpisode}話)`, value: ReleasedLevel.jumpPlus },
-      { label: `週刊ヤングジャンプ登場キャラ (~${youngJumpVolume}話)`, value: ReleasedLevel.youngJump },
-    ] as const satisfies { label: string; value: ReleasedLevel; }[];
-  });
+  const releasedLevelFilterOptions = $derived.by(() => [
+    { label: `TVアニメ登場キャラ (~${latestReleasedData.animeSeason})`, value: ReleasedLevel.anime },
+    { label: `コミックス登場キャラ (~${latestReleasedData.comicsVolume})`, value: ReleasedLevel.comics },
+    { label: `少年ジャンプ＋登場キャラ (~${latestReleasedData.jumpPlusMainChapter})`, value: ReleasedLevel.jumpPlus },
+    { label: `週刊ヤングジャンプ登場キャラ (~${latestReleasedData.youngJumpMainChapter})`, value: ReleasedLevel.youngJump },
+  ] as const satisfies { label: string; value: ReleasedLevel; }[]);
 
   const typesFilterInputs = [
     { label: '彼女を表示', value: 'GIRLFRIEND' },

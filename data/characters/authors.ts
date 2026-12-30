@@ -1,4 +1,5 @@
 import type { Character, CharacterIdBase, DataEntries, DataId } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const authorCharactersEntries = [
   ['character_author_nakamura_rikito', {
@@ -10,11 +11,11 @@ const authorCharactersEntries = [
     ],
     birthday: [5, 31],
     age: undefined,
-    releaseOriginalMainChapter: undefined,
-    releaseOriginalMainComicsVolume: undefined,
-    releaseOriginalSpinoffChapter: 1,
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 22,
+    releaseOriginalMainEpisodeId: undefined,
+    releaseOriginalMainVolumeId: undefined,
+    releaseOriginalSpinoffEpisodeId: 'episode_spinoff_1',
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_22',
     seiyuuAnimeIds: undefined,
   }],
   ['character_author_nozawa_yukiko', {
@@ -26,15 +27,15 @@ const authorCharactersEntries = [
     ],
     birthday: [4, 17],
     age: undefined,
-    releaseOriginalMainChapter: 69,
-    releaseOriginalMainComicsVolume: 9,
-    releaseOriginalSpinoffChapter: undefined,
-    releaseAnimeSeason: 3,
-    releaseAnimeEpisode: 30,
+    releaseOriginalMainEpisodeId: 'episode_main_69',
+    releaseOriginalMainVolumeId: 'volume_main_9',
+    releaseOriginalSpinoffEpisodeId: undefined,
+    releaseAnimeSeasonId: 'anime_season_3',
+    releaseAnimeEpisodeId: 'anime_episode_30',
     seiyuuAnimeIds: ['seiyuu_anime_nozawa_masako'],
   }],
 ] as const satisfies DataEntries<CharacterIdBase<'author'>, Character>;
 
 export type AuthorCharacterId = DataId<typeof authorCharactersEntries>;
 
-export const AUTHOR_CHARACTERS: ReadonlyMap<AuthorCharacterId, Character> = new Map<AuthorCharacterId, Character>(authorCharactersEntries);
+export const AUTHOR_CHARACTERS: ReadonlyMap<AuthorCharacterId, Character> = defineEntries(authorCharactersEntries);

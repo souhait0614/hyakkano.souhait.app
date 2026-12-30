@@ -1,4 +1,5 @@
 import type { DataEntries, DataId, Seiyuu, SeiyuuIdBase } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const seiyuusAnimeArray = [
   //#region rentaro
@@ -186,4 +187,4 @@ const seiyuusAnimeArray = [
 
 export type SeiyuuAnimeId = DataId<typeof seiyuusAnimeArray>;
 
-export const SEIYUUS_ANIME: ReadonlyMap<SeiyuuAnimeId, Seiyuu> = new Map<SeiyuuAnimeId, Seiyuu>(seiyuusAnimeArray);
+export const SEIYUUS_ANIME: ReadonlyMap<SeiyuuAnimeId, Seiyuu> = defineEntries(seiyuusAnimeArray);

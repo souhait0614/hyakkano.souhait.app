@@ -9,10 +9,6 @@ export type BirthdayCharacter = {
   type: BirthdayCharacterType;
   releasedLevel: ReleasedLevel;
 } & (
-  | { releasedLevel: typeof ReleasedLevel.anime; releaseAnimeSeason: number; }
-  | { releasedLevel: typeof ReleasedLevel.comics; releaseOriginalComicsVolume: number; }
-  | { releasedLevel: typeof ReleasedLevel.jumpPlus | typeof ReleasedLevel.youngJump; releaseOriginalChapter: number; }
-) & (
   | { type: 'RENTARO'; }
   | { type: 'GIRLFRIEND'; girlfriendNumber: number; }
   | { type: 'AUTHOR'; }

@@ -1,4 +1,5 @@
 import type { DataEntries, DataId, Seiyuu, SeiyuuIdBase } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const seiyuusVoiceDramaArray = [
   //#region girlfriends
@@ -22,4 +23,4 @@ const seiyuusVoiceDramaArray = [
 
 export type SeiyuuVoiceDramaId = DataId<typeof seiyuusVoiceDramaArray>;
 
-export const SEIYUUS_VOICE_DRAMA: ReadonlyMap<SeiyuuVoiceDramaId, Seiyuu> = new Map<SeiyuuVoiceDramaId, Seiyuu>(seiyuusVoiceDramaArray);
+export const SEIYUUS_VOICE_DRAMA: ReadonlyMap<SeiyuuVoiceDramaId, Seiyuu> = defineEntries(seiyuusVoiceDramaArray);

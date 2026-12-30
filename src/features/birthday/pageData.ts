@@ -1,38 +1,23 @@
 import { AUTHOR_CHARACTERS } from '@data/characters/authors';
 import { GIRLFRIEND_CHARACTERS } from '@data/characters/girlfriends';
 import { RENTARO_CHARACTERS } from '@data/characters/rentaro';
-import { JUMP_PLUS_RELEASE_MAIN_CHAPTER } from '@data/meta';
 
 import type { Character, GirlfriendCharacter } from '@/types/Data';
 import { ReleasedLevel } from '@/types/ReleasedLevel';
+import { isReleasedOnJumpPlus } from '@/utils/data';
 
 import type { BirthdayCharacter, BirthdayCharacterType } from './types';
 
-// TODO: そのうちcheckReleasedDataとかfilterReleasedDataを使って処理を共通化する
 function getReleasedLevel(character: Character) {
-  if (character.releaseAnimeSeason !== undefined) {
-    return {
-      releasedLevel: ReleasedLevel.anime,
-      releaseAnimeSeason: character.releaseAnimeSeason,
-    };
+  if (character.releaseAnimeSeasonId !== undefined) {
+    return ReleasedLevel.anime;
   }
-  if (character.releaseOriginalMainComicsVolume !== undefined) {
-    return {
-      releasedLevel: ReleasedLevel.comics,
-      releaseOriginalComicsVolume: character.releaseOriginalMainComicsVolume,
-    };
+  if (character.releaseOriginalMainVolumeId !== undefined) {
+    return ReleasedLevel.comics;
   }
-  if (character.releaseOriginalMainChapter !== undefined) {
-    if (character.releaseOriginalMainChapter <= JUMP_PLUS_RELEASE_MAIN_CHAPTER) {
-      return {
-        releasedLevel: ReleasedLevel.jumpPlus,
-        releaseOriginalChapter: character.releaseOriginalMainChapter,
-      };
-    }
-    return {
-      releasedLevel: ReleasedLevel.youngJump,
-      releaseOriginalChapter: character.releaseOriginalMainChapter,
-    };
+  const episodeId = character.releaseOriginalMainEpisodeId ?? character.releaseOriginalSpinoffEpisodeId;
+  if (episodeId !== undefined) {
+    return isReleasedOnJumpPlus(episodeId) ? ReleasedLevel.jumpPlus : ReleasedLevel.youngJump;
   }
   throw new Error(`Invalid character released level: ${character.name.kanji.join('')}`);
 }
@@ -45,14 +30,14 @@ function makeCharacter(type: BirthdayCharacterType, character: Character | Girlf
       name: character.name,
       birthday: character.birthday,
       girlfriendNumber: character.girlfriendNumber,
-      ...getReleasedLevel(character),
+      releasedLevel: getReleasedLevel(character),
     };
   }
   return {
     type,
     name: character.name,
     birthday: character.birthday,
-    ...getReleasedLevel(character),
+    releasedLevel: getReleasedLevel(character),
   };
 }
 

@@ -1,6 +1,7 @@
 import { TITLE_SPINOFF } from '@data/meta';
 
 import type { DataEntries, DataId, Work, WorkIdBase } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const spinoffWorksEntries = [
   ['work_spinoff_rentaro_family_no_family_no_nichijou', {
@@ -14,4 +15,4 @@ const spinoffWorksEntries = [
 
 export type SpinoffWorkId = DataId<typeof spinoffWorksEntries>;
 
-export const SPINOFF_WORKS: ReadonlyMap<SpinoffWorkId, Work> = new Map<SpinoffWorkId, Work>(spinoffWorksEntries);
+export const SPINOFF_WORKS: ReadonlyMap<SpinoffWorkId, Work> = defineEntries(spinoffWorksEntries);
