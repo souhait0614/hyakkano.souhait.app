@@ -40,7 +40,7 @@ src/
 ├── constants/      # アプリ全体の定数 (ページmetadataは page-metadata.ts)
 ├── types/          # 共有型定義
 └── utils/          # ユーティリティ関数
-data/               # アプリケーションデータ (キャラクター、場所、声優、作品、楽曲)
+data/               # アプリケーションデータ (キャラクター、場所、声優、作品、楽曲、話、単行本、アニメ)
 ```
 
 ## 規約
@@ -73,7 +73,12 @@ data/               # アプリケーションデータ (キャラクター、�
 
 - データファイルは型安全のため `as const satisfies DataEntries<Id, Type>` を使用
 - IDは `category_group_name` パターン (例: `character_girlfriend_hanazono_hakari`)
-- `ReadonlyMap<Id, Data>` としてexport
+- `defineEntries` で `ReadonlyMap<Id, Data>` を生成し、重複IDを実行時に検出
+- 漫画の話は `data/episodes/`、単行本は `data/volumes/`、アニメのシーズン・各話は `data/anime/` で管理
+- キャラクター等の登場情報は数値ではなくID参照で保持 (`releaseOriginalMainEpisodeId` 等)
+- 話数表記は表示用の `label` (例: `第1話`, `番外編`) で管理し、数値の話数は持たない
+- `DateOnly` は `[year, month, day]`。公開日が未確定の話は `publishedAt: undefined`
+- ジャンプ＋公開判定は当面 `Episode.publishedAt` の有無で行う（公開範囲の管理方法は別途見直す予定）
 
 ### ファイル命名
 
@@ -99,7 +104,7 @@ pre-commit で自動実行:
 - [wrangler.jsonc](wrangler.jsonc) – Cloudflare Workers設定
 - [eslint.config.ts](eslint.config.ts) – ESLint設定 (Astro / Svelte対応)
 - [src/style.css](src/style.css) – グローバルスタイル、カスタムユーティリティ、テーマ変数
-- [data/](data/) – 全アプリケーションデータ (キャラクター、場所、声優、作品、楽曲)
+- [data/](data/) – 全アプリケーションデータ (キャラクター、場所、声優、作品、楽曲、話、単行本、アニメ)
 
 ## 環境変数
 
