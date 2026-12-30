@@ -47,7 +47,7 @@ export const townsEntries = [
     releaseAnimeSeasonId: undefined,
     releaseAnimeEpisodeId: undefined,
   }],
-  // TODO: 駅名しか出てないので一旦コメントアウト
+  // TODO: 駅名しか分かっていないので、一旦コメントアウトする
   // ['location_town_utukari', {
   //   name: { kanji: '宇津狩町', hiragana: 'うつかりちょう' },
   //   anotherNames: undefined,

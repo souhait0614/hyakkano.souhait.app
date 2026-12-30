@@ -63,7 +63,7 @@
   ] satisfies { label: string; value: ReleasedLevel; }[]);
 
   /**
-   * 旧形式 (`voiceActors`) からの移行と、後から追加されたキーの既定値補完
+   * 旧形式 (`voiceActors`) からの移行と、後から追加されたキーの既定値の補完
    */
   function migrateGenerateOptions(raw: string): ImeDictGenerateOptions {
     try {

@@ -2,8 +2,8 @@
  * ヤンジャン＋・少年ジャンプ＋の更新を確認し、
  * data/episodes/main.ts / data/episodes/spinoff.ts を更新する。
  *
- * 新規話の追加と、publishedAt 未設定話の公開日補完のみ行う。
- * 既存話のタイトル・話数表記は上書きしない。
+ * 新規話の追加と、publishedAt が未設定の話の公開日を補完することのみ行う。
+ * 既存の話のタイトル・話数表記は上書きしない。
  */
 
 import { readFile, writeFile } from 'node:fs/promises';

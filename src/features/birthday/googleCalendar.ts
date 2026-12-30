@@ -5,7 +5,7 @@ import type { BirthdayCharacterType } from './types';
 /**
  * releasedLevel × type ごとの公開カレンダーID
  * Google Calendar のカレンダー設定から取得した公開カレンダーIDを設定する
- * 環境変数 VITE_GOOGLE_CALENDAR_IDS に JSON で指定する
+ * 環境変数 GOOGLE_CALENDAR_IDS に JSON で指定する
  */
 export type CalendarKey = `${ReleasedLevel}_GIRLFRIEND` | `all_${'RENTARO' | 'AUTHOR'}`;
 

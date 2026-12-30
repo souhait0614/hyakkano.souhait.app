@@ -80,7 +80,7 @@ const imageSongsEntries = [
     },
   }],
   ['song_image_drowning_in_deep_love', {
-    // NOTE: 読み出典 https://www.clubdam.com/karaokesearch/songleaf.html?requestNo=1446-84
+    // NOTE: 読みの出典 https://www.clubdam.com/karaokesearch/songleaf.html?requestNo=1446-84
     name: { kanji: 'drowning in deep love', hiragana: 'どらうにんぐいんでぃーぷらぶ' },
     type: 'imageSong',
     releaseAnimeSeasonId: 'anime_season_2',

@@ -1,7 +1,7 @@
 import type { DataEntries, DataId, Episode, EpisodeIdBase } from '@/types/Data';
 import { defineEntries } from '@/utils/dataEntries';
 
-// 少年ジャンプ＋公開日。単行本26巻にも収録。
+// 少年ジャンプ＋での公開日。単行本26巻にも収録。
 const spinoffExtraEpisodesEntries = [
   ['episode_spinoff_extra_1', {
     workId: 'work_spinoff_rentaro_family_no_family_no_nichijou',

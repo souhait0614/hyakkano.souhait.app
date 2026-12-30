@@ -396,7 +396,7 @@ const otherCharactersEntries = [
     releaseAnimeEpisodeId: undefined,
     seiyuuAnimeIds: undefined,
   }],
-  // NOTE: 毛樽井母の名前が判明したら更新する
+  // NOTE: 毛樽井の母の名前が判明したら更新する
   // ['character_other_kedarui_haha', {
   //   name: { kanji: ['毛樽井', ''], hiragana: ['けだるい', ''], shortNameIndex: undefined },
   //   anotherNames: undefined,
