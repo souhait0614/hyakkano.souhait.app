@@ -54,7 +54,7 @@ const animeSongsEntries = [
     name: { kanji: 'ありがと、大好きになってくれて', hiragana: 'ありがとだいすきになってくれて' },
     type: 'animeOpening',
     releaseAnimeSeasonId: 'anime_season_2',
-    releaseAnimeEpisodeId: 'anime_episode_12',
+    releaseAnimeEpisodeId: 'anime_episode_13',
     albumName: undefined,
     artistName: '恋太郎ファミリー',
     artistCharacterIds: [

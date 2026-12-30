@@ -377,7 +377,7 @@ const otherCharactersEntries = [
     birthday: undefined,
     age: undefined,
     releaseOriginalMainEpisodeId: 'episode_main_90',
-    releaseOriginalMainVolumeId: 'volume_main_10',
+    releaseOriginalMainVolumeId: 'volume_main_11',
     releaseOriginalSpinoffEpisodeId: undefined,
     releaseAnimeSeasonId: undefined,
     releaseAnimeEpisodeId: undefined,
