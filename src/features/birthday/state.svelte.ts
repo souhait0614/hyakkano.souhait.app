@@ -6,7 +6,7 @@ import { createContext } from 'svelte';
 
 import { TIMEZONE } from '@/constants/timezone';
 import { ReleasedLevel } from '@/types/ReleasedLevel';
-import { getTargetReleasedLevels } from '@/utils/data';
+import { getTargetReleasedLevels } from '@/utils/released-level';
 
 import type { BirthdayCharacter, BirthdayCharacterType } from './types';
 

@@ -9,14 +9,16 @@
   import { createBirthdayState, setBirthdayState } from './state.svelte';
   import Table from './Table.svelte';
   import type { BirthdayCharacter } from './types';
+  import type { LatestReleasedData } from '@/types/LatestReleasedData';
 
   type Props = {
     title: string;
     characters: BirthdayCharacter[];
     calendarIds: CalendarIds;
+    latestReleasedData: LatestReleasedData;
   };
 
-  let { title, characters, calendarIds }: Props = $props();
+  let { title, characters, calendarIds, latestReleasedData }: Props = $props();
 
   const state = createBirthdayState(() => characters);
   setBirthdayState(state);
@@ -36,7 +38,7 @@
 
 <section class='flex flex-col gap-2 card'>
   <h2 class='text-lg'>表示設定</h2>
-  <Filters />
+  <Filters {latestReleasedData} />
 </section>
 
 <section class='flex flex-col gap-2 card'>

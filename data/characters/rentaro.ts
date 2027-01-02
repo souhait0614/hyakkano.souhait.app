@@ -1,4 +1,5 @@
 import type { Character, CharacterIdBase, DataEntries, DataId } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const rentaroCharactersEntries = [
   ['character_rentaro_aijou_rentaro', {
@@ -7,11 +8,11 @@ const rentaroCharactersEntries = [
     nicknames: undefined,
     birthday: [5, 1],
     age: 16,
-    releaseOriginalMainChapter: 1,
-    releaseOriginalMainComicsVolume: 1,
-    releaseOriginalSpinoffChapter: 9,
-    releaseAnimeSeason: 1,
-    releaseAnimeEpisode: 1,
+    releaseOriginalMainEpisodeId: 'episode_main_1',
+    releaseOriginalMainVolumeId: 'volume_main_1',
+    releaseOriginalSpinoffEpisodeId: 'episode_spinoff_9',
+    releaseAnimeSeasonId: 'anime_season_1',
+    releaseAnimeEpisodeId: 'anime_episode_1',
     seiyuuAnimeIds: ['seiyuu_anime_kato_wataru'],
     variants: [
       ['zerosai', {
@@ -19,11 +20,11 @@ const rentaroCharactersEntries = [
         anotherNames: undefined,
         nicknames: undefined,
         age: 0,
-        releaseOriginalMainChapter: 1,
-        releaseOriginalMainComicsVolume: 1,
-        releaseOriginalSpinoffChapter: undefined,
-        releaseAnimeSeason: 1,
-        releaseAnimeEpisode: 1,
+        releaseOriginalMainEpisodeId: 'episode_main_1',
+        releaseOriginalMainVolumeId: 'volume_main_1',
+        releaseOriginalSpinoffEpisodeId: undefined,
+        releaseAnimeSeasonId: 'anime_season_1',
+        releaseAnimeEpisodeId: 'anime_episode_1',
         seiyuuAnimeIds: ['seiyuu_anime_amami_yurina'],
       }],
     ],
@@ -32,4 +33,4 @@ const rentaroCharactersEntries = [
 
 export type RentaroCharacterId = DataId<typeof rentaroCharactersEntries>;
 
-export const RENTARO_CHARACTERS: ReadonlyMap<RentaroCharacterId, Character> = new Map<RentaroCharacterId, Character>(rentaroCharactersEntries);
+export const RENTARO_CHARACTERS: ReadonlyMap<RentaroCharacterId, Character> = defineEntries(rentaroCharactersEntries);

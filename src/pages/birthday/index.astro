@@ -8,14 +8,16 @@ import BirthdayApp from '@/features/birthday/BirthdayApp.svelte';
 import { parseCalendarIds } from '@/features/birthday/googleCalendar';
 import { getBirthdayCharacters } from '@/features/birthday/pageData';
 import Layout from '@/layouts/Layout.astro';
+import { getLatestReleasedData } from '@/utils/data';
 
 const characters = getBirthdayCharacters();
 const calendarIds = parseCalendarIds(GOOGLE_CALENDAR_IDS);
+const latestReleasedData = getLatestReleasedData();
 ---
 
 <Layout metadata={BIRTHDAY_METADATA}>
   <div class='page-container'>
-    <BirthdayApp client:load title={BIRTHDAY_METADATA.title} {characters} {calendarIds} />
+    <BirthdayApp client:load title={BIRTHDAY_METADATA.title} {characters} {calendarIds} {latestReleasedData} />
     <section class='flex flex-col gap-2 card'>
       <h2 class='text-lg'>このページについて</h2>
       <p>原作133話やコミックスカバー下などの情報をもとに、登場キャラクターの誕生日を一覧で表示しています。</p>

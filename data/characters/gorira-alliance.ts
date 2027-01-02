@@ -1,4 +1,5 @@
 import type { Character, CharacterIdBase, DataEntries, DataId } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 // NOTE: Gorillaではないらしい https://100kanojo.fandom.com/wiki/Gorira_Alliance
 const goriraAllianceCharactersEntries = [
@@ -8,11 +9,11 @@ const goriraAllianceCharactersEntries = [
     nicknames: [{ kanji: ['ボスゴリラ'], hiragana: ['ぼすごりら'] }],
     birthday: undefined,
     age: undefined,
-    releaseOriginalMainChapter: 14,
-    releaseOriginalMainComicsVolume: 2,
-    releaseOriginalSpinoffChapter: undefined,
-    releaseAnimeSeason: 1,
-    releaseAnimeEpisode: 9,
+    releaseOriginalMainEpisodeId: 'episode_main_14',
+    releaseOriginalMainVolumeId: 'volume_main_2',
+    releaseOriginalSpinoffEpisodeId: undefined,
+    releaseAnimeSeasonId: 'anime_season_1',
+    releaseAnimeEpisodeId: 'anime_episode_9',
     seiyuuAnimeIds: ['seiyuu_anime_saitou_kimiko'],
   }],
   ['character_gorira_alliance_sabugorira', {
@@ -21,15 +22,15 @@ const goriraAllianceCharactersEntries = [
     nicknames: undefined,
     birthday: undefined,
     age: undefined,
-    releaseOriginalMainChapter: 14,
-    releaseOriginalMainComicsVolume: 2,
-    releaseOriginalSpinoffChapter: undefined,
-    releaseAnimeSeason: 1,
-    releaseAnimeEpisode: 9,
+    releaseOriginalMainEpisodeId: 'episode_main_14',
+    releaseOriginalMainVolumeId: 'volume_main_2',
+    releaseOriginalSpinoffEpisodeId: undefined,
+    releaseAnimeSeasonId: 'anime_season_1',
+    releaseAnimeEpisodeId: 'anime_episode_9',
     seiyuuAnimeIds: ['seiyuu_anime_tsumugi_risa', 'seiyuu_anime_kuroki_hibiki', 'seiyuu_anime_sakai_misano', 'seiyuu_anime_moriya_saiko'],
   }],
 ] as const satisfies DataEntries<CharacterIdBase<'gorira_alliance'>, Character>;
 
 export type GoriraAllianceCharacterId = DataId<typeof goriraAllianceCharactersEntries>;
 
-export const GORIRA_ALLIANCE_CHARACTERS: ReadonlyMap<GoriraAllianceCharacterId, Character> = new Map<GoriraAllianceCharacterId, Character>(goriraAllianceCharactersEntries);
+export const GORIRA_ALLIANCE_CHARACTERS: ReadonlyMap<GoriraAllianceCharacterId, Character> = defineEntries(goriraAllianceCharactersEntries);

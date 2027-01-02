@@ -1,11 +1,12 @@
 import type { DataEntries, DataId, Song, SongIdBase } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const animeSongsEntries = [
   ['song_anime_daidai_daisuki_na_kimi_e', {
     name: { kanji: '大大大大大好きな君へ♡', hiragana: 'だいだいだいだいだいすきなきみへ' },
     type: 'animeOpening',
-    releaseAnimeSeason: 1,
-    releaseAnimeEpisode: 1,
+    releaseAnimeSeasonId: 'anime_season_1',
+    releaseAnimeEpisodeId: 'anime_episode_1',
     albumName: undefined,
     artistName: undefined,
     artistCharacterIds: [
@@ -24,8 +25,8 @@ const animeSongsEntries = [
   ['song_anime_sweet_sign', {
     name: { kanji: 'スイートサイン', hiragana: 'すいーとさいん' },
     type: 'animeEnding',
-    releaseAnimeSeason: 1,
-    releaseAnimeEpisode: undefined,
+    releaseAnimeSeasonId: 'anime_season_1',
+    releaseAnimeEpisodeId: undefined,
     albumName: undefined,
     artistName: '岬 なこ',
     artistCharacterIds: undefined,
@@ -38,8 +39,8 @@ const animeSongsEntries = [
   ['song_anime_kyou_no_ending', {
     name: { kanji: '今日のエンディングは私が買い取ったから好きにしていいわよね♡', hiragana: 'きょうのえんでぃんぐはわたしがかいとったからすきにしていいわよね' },
     type: 'animeEnding',
-    releaseAnimeSeason: 1,
-    releaseAnimeEpisode: 11,
+    releaseAnimeSeasonId: 'anime_season_1',
+    releaseAnimeEpisodeId: 'anime_episode_11',
     albumName: undefined,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_hanazono_hahari'],
@@ -52,8 +53,8 @@ const animeSongsEntries = [
   ['song_anime_arigato_daisuki_ni_natte_kurete', {
     name: { kanji: 'ありがと、大好きになってくれて', hiragana: 'ありがとだいすきになってくれて' },
     type: 'animeOpening',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 12,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_13',
     albumName: undefined,
     artistName: '恋太郎ファミリー',
     artistCharacterIds: [
@@ -78,8 +79,8 @@ const animeSongsEntries = [
   ['song_anime_unmei', {
     name: { kanji: 'Unmei?', hiragana: 'うんめい' },
     type: 'animeEnding',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: undefined,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: undefined,
     albumName: undefined,
     artistName: undefined,
     artistCharacterIds: [
@@ -98,8 +99,8 @@ const animeSongsEntries = [
   ['song_anime_daisuki_zutto_eien_ni', {
     name: { kanji: '大好き♡ずっと永遠に♡', hiragana: 'だいすきずっとえいえんに' },
     type: 'animeOpening',
-    releaseAnimeSeason: 3,
-    releaseAnimeEpisode: 25,
+    releaseAnimeSeasonId: 'anime_season_3',
+    releaseAnimeEpisodeId: 'anime_episode_25',
     albumName: undefined,
     artistName: '恋太郎ファミリー',
     artistCharacterIds: [
@@ -122,8 +123,8 @@ const animeSongsEntries = [
   ['song_anime_kitare_koi_itare_ai', {
     name: { kanji: '来れ恋・至れ愛', hiragana: 'きたれこいいたれあい' },
     type: 'animeEnding',
-    releaseAnimeSeason: 3,
-    releaseAnimeEpisode: undefined,
+    releaseAnimeSeasonId: 'anime_season_3',
+    releaseAnimeEpisodeId: undefined,
     albumName: undefined,
     artistName: '恋太郎ファミリー',
     artistCharacterIds: [
@@ -145,8 +146,8 @@ const animeSongsEntries = [
   ['song_anime_kyunchi', {
     name: { kanji: 'きゅんチ♡！', hiragana: 'きゅんち' },
     type: 'animeInsertSong',
-    releaseAnimeSeason: 3,
-    releaseAnimeEpisode: 28,
+    releaseAnimeSeasonId: 'anime_season_3',
+    releaseAnimeEpisodeId: 'anime_episode_28',
     albumName: undefined,
     artistName: '恋太郎ファミリー',
     artistCharacterIds: [
@@ -174,8 +175,8 @@ const animeSongsEntries = [
   ['song_anime_hakobune', {
     name: { kanji: 'HAKOBUNE ～100人のっても大丈夫～', hiragana: 'はこぶねひゃくにんのってもだいじょうぶ' },
     type: 'animeInsertSong',
-    releaseAnimeSeason: 3,
-    releaseAnimeEpisode: 28,
+    releaseAnimeSeasonId: 'anime_season_3',
+    releaseAnimeEpisodeId: 'anime_episode_28',
     albumName: undefined,
     artistName: '恋太郎ファミリー',
     artistCharacterIds: [
@@ -204,4 +205,4 @@ const animeSongsEntries = [
 
 export type AnimeSongId = DataId<typeof animeSongsEntries>;
 
-export const ANIME_SONGS: ReadonlyMap<AnimeSongId, Song> = new Map<AnimeSongId, Song>(animeSongsEntries);
+export const ANIME_SONGS: ReadonlyMap<AnimeSongId, Song> = defineEntries(animeSongsEntries);

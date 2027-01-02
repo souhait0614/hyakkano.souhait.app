@@ -14,3 +14,7 @@ permissions:
     skills: false
   '@tanstack/table-core':
     skills: false
+
+overrides:
+  eslint-plugin-unused-imports: 4.4.1
+  typescript-eslint: 8.79.0
