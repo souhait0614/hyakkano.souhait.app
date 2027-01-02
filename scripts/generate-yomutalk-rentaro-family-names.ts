@@ -1,6 +1,6 @@
 /**
  * よむとーく＋内蔵小説「恋太郎ファミリー 名前一覧」を登場範囲ごとに生成するスクリプト
- * アウトプット先は第1引数で指定できる(既定: .output/yomutalk-rentaro-family-names)
+ * 出力先は第1引数で指定できる（既定: .output/yomutalk-rentaro-family-names）
  */
 
 import { mkdir, writeFile } from 'node:fs/promises';

@@ -1,7 +1,7 @@
 import type { DataEntries, DataId, Episode, EpisodeIdBase } from '@/types/Data';
 import { defineEntries } from '@/utils/dataEntries';
 
-// 単行本収録の番外編。publishedAt は収録巻の発売日。
+// 単行本に収録された番外編。publishedAt は収録巻の発売日。
 const mainExtraEpisodesEntries = [
   ['episode_main_extra_1', {
     workId: 'work_main_hyakkano',

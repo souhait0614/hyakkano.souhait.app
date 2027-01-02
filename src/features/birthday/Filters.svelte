@@ -39,7 +39,7 @@
     {/each}
   </select>
   {#if state.releasedLevelFilter === ReleasedLevel.jumpPlus || state.releasedLevelFilter === ReleasedLevel.youngJump}
-    <p class='text-sm'>※コミックス未登場のキャラクターは基本的に誕生日が未判明です。</p>
+    <p class='text-sm'>※コミックスに未登場のキャラクターは、基本的に誕生日が判明していません。</p>
   {/if}
 </div>
 
