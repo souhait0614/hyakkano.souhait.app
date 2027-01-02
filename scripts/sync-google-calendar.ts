@@ -6,8 +6,10 @@
 import { AUTHOR_CHARACTERS } from '@data/characters/authors';
 import { GIRLFRIEND_CHARACTERS } from '@data/characters/girlfriends';
 import { RENTARO_CHARACTERS } from '@data/characters/rentaro';
-import { JUMP_PLUS_RELEASE_MAIN_CHAPTER } from '@data/meta';
 import { google } from 'googleapis';
+
+import type { Character } from '@/types/Data';
+import { isReleasedOnJumpPlus } from '@/utils/data';
 
 // --- Types ---
 
@@ -18,15 +20,6 @@ interface CalendarEvent {
   summary: string;
   month: number;
   day: number;
-}
-
-interface Character {
-  name: { kanji: string[]; };
-  birthday?: [number, number, ...number[]] | undefined;
-  releaseAnimeSeason?: number;
-  releaseOriginalMainComicsVolume?: number;
-  releaseOriginalMainChapter?: number;
-  girlfriendNumber?: number;
 }
 
 // --- Calendar ID mapping ---
@@ -42,11 +35,11 @@ function getCalendarIds(): Record<CalendarKey, string> {
 // --- Character data processing ---
 
 function getReleasedLevel(character: Character): ReleasedLevel {
-  if (character.releaseAnimeSeason !== undefined) return 'anime';
-  if (character.releaseOriginalMainComicsVolume !== undefined) return 'comics';
-  if (character.releaseOriginalMainChapter !== undefined) {
-    if (character.releaseOriginalMainChapter <= JUMP_PLUS_RELEASE_MAIN_CHAPTER) return 'jumpPlus';
-    return 'youngJump';
+  if (character.releaseAnimeSeasonId !== undefined) return 'anime';
+  if (character.releaseOriginalMainVolumeId !== undefined) return 'comics';
+  const episodeId = character.releaseOriginalMainEpisodeId ?? character.releaseOriginalSpinoffEpisodeId;
+  if (episodeId !== undefined) {
+    return isReleasedOnJumpPlus(episodeId) ? 'jumpPlus' : 'youngJump';
   }
   throw new Error(`Invalid character released level: ${character.name.kanji.join('')}`);
 }
@@ -71,9 +64,9 @@ function collectEvents(): Map<CalendarKey, CalendarEvent[]> {
 
   interface CharacterEntry { character: Character; type: CharacterType; }
   const allCharacters: CharacterEntry[] = [
-    ...Array.from(RENTARO_CHARACTERS.values()).map((c) => ({ character: c as unknown as Character, type: 'RENTARO' as const })),
-    ...Array.from(GIRLFRIEND_CHARACTERS.values()).map((c) => ({ character: c as unknown as Character, type: 'GIRLFRIEND' as const })),
-    ...Array.from(AUTHOR_CHARACTERS.values()).map((c) => ({ character: c as unknown as Character, type: 'AUTHOR' as const })),
+    ...Array.from(RENTARO_CHARACTERS.values()).map((c) => ({ character: c, type: 'RENTARO' as const })),
+    ...Array.from(GIRLFRIEND_CHARACTERS.values()).map((c) => ({ character: c, type: 'GIRLFRIEND' as const })),
+    ...Array.from(AUTHOR_CHARACTERS.values()).map((c) => ({ character: c, type: 'AUTHOR' as const })),
   ];
 
   for (const { character, type } of allCharacters) {

@@ -1,13 +1,15 @@
 import type { SeiyuuAnimeId } from '@data/seiyuus/anime';
 import type { SeiyuuVoiceDramaId } from '@data/seiyuus/voice-drama';
+import { ANIME_EPISODES } from '@data/anime/episodes';
+import { ANIME_SEASONS } from '@data/anime/seasons';
 import { TITLE } from '@data/meta';
 import { createTranslator } from 'schummar-translate';
 
-import type { Character, CommonName, Location, PersonName, Seiyuu, Song, Work, WorkId } from '@/types/Data';
+import type { Character, CommonName, Location, PersonName, Seiyuu, Song } from '@/types/Data';
 import type { ImeDictItem } from '@/types/ImeDict';
 import { SongType } from '@/types/Data';
 import { ImeDictItemCategory } from '@/types/ImeDict';
-import { checkReleasedData, filterReleasedData, joinName, validateShortName } from '@/utils/data';
+import { checkReleasedData, filterReleasedData, getWorkById, joinName, validateShortName } from '@/utils/data';
 
 import type { ImeDictGenerateOptions } from './schemas';
 import { IME_DICT_DEFAULT_GENERATE_OPTIONS } from './constants';
@@ -31,28 +33,35 @@ const { getTranslator } = createTranslator({
 } as const);
 
 function createSongComment(song: Song): string {
-  if (song.releaseAnimeSeason === undefined) {
+  const season = song.releaseAnimeSeasonId === undefined ? undefined : ANIME_SEASONS.get(song.releaseAnimeSeasonId);
+  if (season === undefined) {
     const errorMsg = `楽曲のアニメシーズンが未設定です: ${song.name.kanji}`;
+    console.error(errorMsg, song);
+    throw new Error(errorMsg);
+  }
+  const episode = song.releaseAnimeEpisodeId === undefined ? undefined : ANIME_EPISODES.get(song.releaseAnimeEpisodeId);
+  if (song.releaseAnimeEpisodeId !== undefined && episode === undefined) {
+    const errorMsg = `楽曲のアニメ話数が存在しません: ${song.name.kanji}`;
     console.error(errorMsg, song);
     throw new Error(errorMsg);
   }
   switch (song.type) {
     case SongType.animeOpening: {
-      return `TVアニメ「${TITLE}」第${song.releaseAnimeSeason}期オープニングテーマ`;
+      return `TVアニメ「${TITLE}」${season.label}オープニングテーマ`;
     }
     case SongType.animeEnding: {
-      if (song.releaseAnimeEpisode === undefined) {
-        return `TVアニメ「${TITLE}」第${song.releaseAnimeSeason}期エンディングテーマ`;
+      if (episode === undefined) {
+        return `TVアニメ「${TITLE}」${season.label}エンディングテーマ`;
       }
-      return `TVアニメ「${TITLE}」第${song.releaseAnimeSeason}期第${song.releaseAnimeEpisode}話エンディングテーマ`;
+      return `TVアニメ「${TITLE}」${season.label}${episode.label}エンディングテーマ`;
     }
     case SongType.animeInsertSong: {
-      if (song.releaseAnimeEpisode === undefined) {
+      if (episode === undefined) {
         const errorMsg = `挿入歌の話数が未設定です: ${song.name.kanji}`;
         console.error(errorMsg, song);
         throw new Error(errorMsg);
       }
-      return `TVアニメ「${TITLE}」第${song.releaseAnimeSeason}期第${song.releaseAnimeEpisode}話挿入歌`;
+      return `TVアニメ「${TITLE}」${season.label}${episode.label}挿入歌`;
     }
     case SongType.imageSong: {
       if (song.albumName === undefined) {
@@ -60,7 +69,7 @@ function createSongComment(song: Song): string {
         console.error(errorMsg, song);
         throw new Error(errorMsg);
       }
-      return `TVアニメ「${TITLE}」第${song.releaseAnimeSeason}期イメージソングアルバム「${song.albumName.kanji}」収録曲`;
+      return `TVアニメ「${TITLE}」${season.label}イメージソングアルバム「${song.albumName.kanji}」収録曲`;
     }
     default: {
       song.type satisfies never;
@@ -263,9 +272,8 @@ export async function generateImeDictItems(options?: ImeDictGenerateOptions): Pr
   if (opts.title) {
     const { MAIN_WORKS } = await import('@data/works/main');
     const { SPINOFF_WORKS } = await import('@data/works/spinoff');
-    const works: ReadonlyMap<WorkId, Work> = new Map([...MAIN_WORKS, ...SPINOFF_WORKS]);
-    for (const [, work] of works) {
-      const basedOnWork = work.basedOnWorkId === undefined ? undefined : works.get(work.basedOnWorkId);
+    for (const work of [...MAIN_WORKS.values(), ...SPINOFF_WORKS.values()]) {
+      const basedOnWork = getWorkById(work.basedOnWorkId);
       if (work.basedOnWorkId !== undefined && basedOnWork === undefined) {
         const errorMsg = `スピンオフ元の作品が見つかりませんでした: ${work.basedOnWorkId}`;
         console.error(errorMsg);
@@ -487,11 +495,11 @@ export async function generateImeDictItems(options?: ImeDictGenerateOptions): Pr
   if (opts.terms) {
     const { OTHER_TERMS } = await import('@data/terms/others');
     for (const [, term] of OTHER_TERMS) {
-      const hasReleaseInfo = term.releaseOriginalMainChapter !== undefined
-        || term.releaseOriginalMainComicsVolume !== undefined
-        || term.releaseOriginalSpinoffChapter !== undefined
-        || term.releaseAnimeSeason !== undefined
-        || term.releaseAnimeEpisode !== undefined;
+      const hasReleaseInfo = term.releaseOriginalMainEpisodeId !== undefined
+        || term.releaseOriginalMainVolumeId !== undefined
+        || term.releaseOriginalSpinoffEpisodeId !== undefined
+        || term.releaseAnimeSeasonId !== undefined
+        || term.releaseAnimeEpisodeId !== undefined;
       if (hasReleaseInfo && !checkReleasedData(term, opts.releasedLevel)) {
         continue;
       }

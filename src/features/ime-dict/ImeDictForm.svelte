@@ -13,13 +13,13 @@
   import type { ImeDictGenerateOptions, ImeDictGenerateOptionsInput } from './schemas';
 
   type Props = {
-    latestAnimeSeason: number;
-    latestAnimeEpisode: number | null;
-    latestComicsVolume: number;
-    latestJumpPlusMainChapter: number;
-    latestJumpPlusSpinoffChapter: number;
-    latestYoungJumpMainChapter: number;
-    latestYoungJumpSpinoffChapter: number;
+    latestAnimeSeason: string;
+    latestAnimeEpisode: string | null;
+    latestComicsVolume: string;
+    latestJumpPlusMainChapter: string;
+    latestJumpPlusSpinoffChapter: string;
+    latestYoungJumpMainChapter: string;
+    latestYoungJumpSpinoffChapter: string;
   };
 
   let {
@@ -56,10 +56,10 @@
   ] as const satisfies (keyof Omit<ImeDictGenerateOptionsInput, 'releasedLevel' | 'characterRentaro' | 'characterGirlfriends' | 'characterAuthors' | 'characterCircletLoveStory' | 'characterGoriraAlliance' | 'characterJurassicHighSchoolBaseballTeam' | 'characterPeppePentaro' | 'characterOthers'>)[];
 
   const releasedLevelFilterOptions = $derived([
-    { label: latestAnimeEpisode !== null ? `${releasedLevelLabels.anime} (${latestAnimeSeason}期${latestAnimeEpisode}話および${latestAnimeSeason}期発表済み用語まで)` : `${releasedLevelLabels.anime} (${latestAnimeSeason}期発表済み用語まで)`, value: ReleasedLevel.anime },
-    { label: `${releasedLevelLabels.comics} (${latestComicsVolume}巻まで)`, value: ReleasedLevel.comics },
-    { label: `${releasedLevelLabels.jumpPlus} (本編${latestJumpPlusMainChapter}話, ${TITLE_SPINOFF} 第${latestJumpPlusSpinoffChapter}話まで)`, value: ReleasedLevel.jumpPlus },
-    { label: `${releasedLevelLabels.youngJump} (本編${latestYoungJumpMainChapter}話, ${TITLE_SPINOFF} 第${latestYoungJumpSpinoffChapter}話まで)`, value: ReleasedLevel.youngJump },
+    { label: latestAnimeEpisode !== null ? `${releasedLevelLabels.anime} (${latestAnimeSeason}${latestAnimeEpisode}および${latestAnimeSeason}発表済み用語まで)` : `${releasedLevelLabels.anime} (${latestAnimeSeason}発表済み用語まで)`, value: ReleasedLevel.anime },
+    { label: `${releasedLevelLabels.comics} (${latestComicsVolume}まで)`, value: ReleasedLevel.comics },
+    { label: `${releasedLevelLabels.jumpPlus} (本編${latestJumpPlusMainChapter}, ${TITLE_SPINOFF} ${latestJumpPlusSpinoffChapter}まで)`, value: ReleasedLevel.jumpPlus },
+    { label: `${releasedLevelLabels.youngJump} (本編${latestYoungJumpMainChapter}, ${TITLE_SPINOFF} ${latestYoungJumpSpinoffChapter}まで)`, value: ReleasedLevel.youngJump },
   ] satisfies { label: string; value: ReleasedLevel; }[]);
 
   /**

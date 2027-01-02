@@ -1,4 +1,5 @@
 import type { DataEntries, DataId, Song, SongIdBase } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const ALBUM_NAME = { kanji: '恋太郎ファミリー歌謡祭', hiragana: 'れんたろうふぁみりーかようさい' } as const;
 
@@ -6,8 +7,8 @@ const imageSongsEntries = [
   ['song_image_love_love_mousou_parade', {
     name: { kanji: 'Love Love 妄想パレード', hiragana: 'らぶらぶもうそうぱれーど' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_hanazono_hakari'],
@@ -21,8 +22,8 @@ const imageSongsEntries = [
   ['song_image_daybreak_embers', {
     name: { kanji: 'Daybreak embers', hiragana: 'でいぶれいくえんばーず' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_inda_karane'],
@@ -36,8 +37,8 @@ const imageSongsEntries = [
   ['song_image_zutto_gyutto', {
     name: { kanji: 'ずっと、ぎゅっと', hiragana: 'ずっとぎゅっと' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_yoshimoto_shizuka'],
@@ -51,8 +52,8 @@ const imageSongsEntries = [
   ['song_image_seisai_yohou', {
     name: { kanji: '星彩予報', hiragana: 'せいさいよほう' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_eiai_nano'],
@@ -66,8 +67,8 @@ const imageSongsEntries = [
   ['song_image_pentarou_no_dai_dai_dai_bouken', {
     name: { kanji: 'ペン太郎の大！大！大冒険', hiragana: 'ぺんたろうのだいだいだいぼうけん' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_yakuzen_kusuri'],
@@ -82,8 +83,8 @@ const imageSongsEntries = [
     // NOTE: 読み出典 https://www.clubdam.com/karaokesearch/songleaf.html?requestNo=1446-84
     name: { kanji: 'drowning in deep love', hiragana: 'どらうにんぐいんでぃーぷらぶ' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_hanazono_hahari'],
@@ -97,8 +98,8 @@ const imageSongsEntries = [
   ['song_image_hangreed', {
     name: { kanji: 'HANGREED!!', hiragana: 'はんぐりーど' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_haraga_kurumi'],
@@ -112,8 +113,8 @@ const imageSongsEntries = [
   ['song_image_kono_deai_ni_hanataba_wo', {
     name: { kanji: 'この出会いに花束を', hiragana: 'このであいにはなたばを' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_meido_mei'],
@@ -127,8 +128,8 @@ const imageSongsEntries = [
   ['song_image_saikou_saikyou_splash', {
     name: { kanji: '最高最強splash', hiragana: 'さいこうさいきょうすぷらっしゅ' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_sutou_iku'],
@@ -142,8 +143,8 @@ const imageSongsEntries = [
   ['song_image_get_ready_with_me', {
     name: { kanji: 'Get Ready With Me', hiragana: 'げっとれでぃうぃずみー' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_utsukushisugi_mimimi'],
@@ -156,8 +157,8 @@ const imageSongsEntries = [
   ['song_image_secret_romance', {
     name: { kanji: 'Secret Romance', hiragana: 'しーくれっとろまんす' },
     type: 'imageSong',
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 19,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_19',
     albumName: ALBUM_NAME,
     artistName: undefined,
     artistCharacterIds: ['character_girlfriend_kakure_meme'],
@@ -171,4 +172,4 @@ const imageSongsEntries = [
 
 export type ImageSongId = DataId<typeof imageSongsEntries>;
 
-export const IMAGE_SONGS: ReadonlyMap<ImageSongId, Song> = new Map<ImageSongId, Song>(imageSongsEntries);
+export const IMAGE_SONGS: ReadonlyMap<ImageSongId, Song> = defineEntries(imageSongsEntries);

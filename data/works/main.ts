@@ -1,6 +1,7 @@
 import { TITLE } from '@data/meta';
 
 import type { DataEntries, DataId, Work, WorkIdBase } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 const mainWorksEntries = [
   ['work_main_hyakkano', {
@@ -15,4 +16,4 @@ const mainWorksEntries = [
 
 export type MainWorkId = DataId<typeof mainWorksEntries>;
 
-export const MAIN_WORKS: ReadonlyMap<MainWorkId, Work> = new Map<MainWorkId, Work>(mainWorksEntries);
+export const MAIN_WORKS: ReadonlyMap<MainWorkId, Work> = defineEntries(mainWorksEntries);

@@ -1,4 +1,5 @@
 import type { Character, CharacterIdBase, DataEntries, DataId } from '@/types/Data';
+import { defineEntries } from '@/utils/dataEntries';
 
 // NOTE: https://100kanojo.fandom.com/wiki/Pentarou
 const pepepePentarouCharactersEntries = [
@@ -8,11 +9,11 @@ const pepepePentarouCharactersEntries = [
     nicknames: undefined,
     birthday: undefined,
     age: undefined,
-    releaseOriginalMainChapter: 29,
-    releaseOriginalMainComicsVolume: 4,
-    releaseOriginalSpinoffChapter: undefined,
-    releaseAnimeSeason: 2,
-    releaseAnimeEpisode: 16,
+    releaseOriginalMainEpisodeId: 'episode_main_29',
+    releaseOriginalMainVolumeId: 'volume_main_4',
+    releaseOriginalSpinoffEpisodeId: undefined,
+    releaseAnimeSeasonId: 'anime_season_2',
+    releaseAnimeEpisodeId: 'anime_episode_16',
     seiyuuAnimeIds: undefined,
   }],
   ['character_pepepe_pentarou_kajikimaguronosuke', {
@@ -21,11 +22,11 @@ const pepepePentarouCharactersEntries = [
     nicknames: undefined,
     birthday: undefined,
     age: undefined,
-    releaseOriginalMainChapter: 91,
-    releaseOriginalMainComicsVolume: 11,
-    releaseOriginalSpinoffChapter: undefined,
-    releaseAnimeSeason: undefined,
-    releaseAnimeEpisode: undefined,
+    releaseOriginalMainEpisodeId: 'episode_main_91',
+    releaseOriginalMainVolumeId: 'volume_main_11',
+    releaseOriginalSpinoffEpisodeId: undefined,
+    releaseAnimeSeasonId: undefined,
+    releaseAnimeEpisodeId: undefined,
     seiyuuAnimeIds: undefined,
   }],
   ['character_pepepe_pentarou_samezaemon', {
@@ -34,15 +35,15 @@ const pepepePentarouCharactersEntries = [
     nicknames: undefined,
     birthday: undefined,
     age: undefined,
-    releaseOriginalMainChapter: 91,
-    releaseOriginalMainComicsVolume: 11,
-    releaseOriginalSpinoffChapter: undefined,
-    releaseAnimeSeason: undefined,
-    releaseAnimeEpisode: undefined,
+    releaseOriginalMainEpisodeId: 'episode_main_91',
+    releaseOriginalMainVolumeId: 'volume_main_11',
+    releaseOriginalSpinoffEpisodeId: undefined,
+    releaseAnimeSeasonId: undefined,
+    releaseAnimeEpisodeId: undefined,
     seiyuuAnimeIds: undefined,
   }],
 ] as const satisfies DataEntries<CharacterIdBase<'pepepe_pentarou'>, Character>;
 
 export type PepepePentarouCharacterId = DataId<typeof pepepePentarouCharactersEntries>;
 
-export const PEPEPE_PENTAROU_CHARACTERS: ReadonlyMap<PepepePentarouCharacterId, Character> = new Map<PepepePentarouCharacterId, Character>(pepepePentarouCharactersEntries);
+export const PEPEPE_PENTAROU_CHARACTERS: ReadonlyMap<PepepePentarouCharacterId, Character> = defineEntries(pepepePentarouCharactersEntries);

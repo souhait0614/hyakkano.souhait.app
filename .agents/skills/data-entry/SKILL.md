@@ -1,6 +1,6 @@
 ---
 name: data-entry
-description: "data/ ディレクトリにデータを追加する。使用場面: 新しいキャラクター、彼女、声優、場所、作品、楽曲などのエンティティを追加するとき。"
+description: "data/ ディレクトリにデータを追加する。使用場面: 新しいキャラクター、彼女、声優、場所、作品、楽曲、話、単行本、アニメなどのエンティティを追加するとき。"
 argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百々', 'seiyuu 花澤香菜', 'song 大大大大大好きな君へ♡')"
 ---
 
@@ -17,6 +17,9 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
 - 新しい作品タイトル（本編、スピンオフ 等）の追加
 - 新しい楽曲（アニメ主題歌、イメージソング 等）の追加
 - 新しい用語（運命の人、組織名 等）の追加
+- 新しい話（本編、番外編、スピンオフ）の追加
+- 新しい単行本の追加
+- アニメのシーズン・各話の追加
 
 ## データカテゴリ
 
@@ -36,6 +39,13 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
 | 楽曲 (アニメ) | `data/songs/anime.ts` | `song_anime_{slug}` | `Song` |
 | 楽曲 (イメージソング) | `data/songs/image-songs.ts` | `song_image_{slug}` | `Song` |
 | 用語 | `data/terms/others.ts` | `term_other_{slug}` | `Term` |
+| 本編の話 | `data/episodes/main.ts` | `episode_main_{n}` | `Episode` |
+| 本編の番外編 | `data/episodes/main-extras.ts` | `episode_main_extra_{n}` | `Episode` |
+| スピンオフの話 | `data/episodes/spinoff.ts` | `episode_spinoff_{n}` | `Episode` |
+| スピンオフの番外編 | `data/episodes/spinoff-extras.ts` | `episode_spinoff_extra_{n}` | `Episode` |
+| 単行本 | `data/volumes/main.ts` | `volume_main_{n}` | `Volume` |
+| アニメシーズン | `data/anime/seasons.ts` | `anime_season_{n}` | `AnimeSeason` |
+| アニメ各話 | `data/anime/episodes.ts` | `anime_episode_{n}` | `AnimeEpisode` |
 
 ## 手順
 
@@ -45,7 +55,8 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
 - カテゴリは？（彼女、声優、場所 等）
 - キャラクター名（漢字 + ひらがな）は？
 - 誕生日、年齢、彼女番号（該当する場合）は？
-- 登場情報（話数、巻数、アニメシーズン/話数）は？
+- 登場情報（話ID、巻ID、アニメシーズンID/話ID）は？
+- 話数表記（例: `第1話`、`番外編`）は？
 
 **最新話の公開直後に作業することが多いため、Web検索は行わない。** 公開直後の情報は検索で裏取りできないため、調べる時間をかけず、ユーザーから与えられた情報のみでエントリを作成する。与えられていない項目は `undefined` にする。
 
@@ -72,11 +83,11 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
   nicknames: undefined,
   birthday: [month, day],
   age: number,
-  releaseOriginalMainChapter: number,
-  releaseOriginalMainComicsVolume: number,
-  releaseOriginalSpinoffChapter: number | undefined,
-  releaseAnimeSeason: number | undefined,
-  releaseAnimeEpisode: number | undefined,
+  releaseOriginalMainEpisodeId: 'episode_main_{n}' | undefined,
+  releaseOriginalMainVolumeId: 'volume_main_{n}' | undefined,
+  releaseOriginalSpinoffEpisodeId: 'episode_spinoff_{n}' | undefined,
+  releaseAnimeSeasonId: 'anime_season_{n}' | undefined,
+  releaseAnimeEpisodeId: 'anime_episode_{n}' | undefined,
   seiyuuAnimeIds: ['seiyuu_anime_...'],
   seiyuuVoiceDramaIds: ['seiyuu_voice_drama_...'], // 該当する場合のみ
   girlfriendNumber: number,
@@ -92,11 +103,11 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
   nicknames: undefined,
   birthday: [month, day] | undefined,
   age: number | undefined,
-  releaseOriginalMainChapter: number,
-  releaseOriginalMainComicsVolume: number,
-  releaseOriginalSpinoffChapter: number | undefined,
-  releaseAnimeSeason: number | undefined,
-  releaseAnimeEpisode: number | undefined,
+  releaseOriginalMainEpisodeId: 'episode_main_{n}' | undefined,
+  releaseOriginalMainVolumeId: 'volume_main_{n}' | undefined,
+  releaseOriginalSpinoffEpisodeId: 'episode_spinoff_{n}' | undefined,
+  releaseAnimeSeasonId: 'anime_season_{n}' | undefined,
+  releaseAnimeEpisodeId: 'anime_episode_{n}' | undefined,
   seiyuuAnimeIds: ['seiyuu_anime_...'] | undefined,
   seiyuuVoiceDramaIds: ['seiyuu_voice_drama_...'] | undefined, // 該当する場合のみ
 }],
@@ -108,11 +119,11 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
 ['location_{category}_{name}', {
   name: { kanji: '名前', hiragana: 'なまえ' },
   anotherNames: [{ kanji: '別名', hiragana: 'べつめい' }] | undefined,
-  releaseOriginalMainChapter: number,
-  releaseOriginalMainComicsVolume: number,
-  releaseOriginalSpinoffChapter: number | undefined,
-  releaseAnimeSeason: number | undefined,
-  releaseAnimeEpisode: number | undefined,
+  releaseOriginalMainEpisodeId: 'episode_main_{n}' | undefined,
+  releaseOriginalMainVolumeId: 'volume_main_{n}' | undefined,
+  releaseOriginalSpinoffEpisodeId: 'episode_spinoff_{n}' | undefined,
+  releaseAnimeSeasonId: 'anime_season_{n}' | undefined,
+  releaseAnimeEpisodeId: 'anime_episode_{n}' | undefined,
 }],
 ```
 
@@ -132,8 +143,8 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
 ['song_{anime|image}_{slug}', {
   name: { kanji: '曲名', hiragana: 'きょくめい' },
   type: 'animeOpening' | 'animeEnding' | 'animeInsertSong' | 'imageSong',
-  releaseAnimeSeason: number | undefined,
-  releaseAnimeEpisode: number | undefined,
+  releaseAnimeSeasonId: 'anime_season_{n}' | undefined,
+  releaseAnimeEpisodeId: 'anime_episode_{n}' | undefined,
   albumName: { kanji: 'アルバム名', hiragana: 'あるばむめい' } | undefined,
   artistName: string | undefined,
   artistCharacterIds: ['character_{...}'] | undefined,
@@ -156,19 +167,66 @@ argument-hint: "エンティティの種類と名前 (例: 'girlfriend 百瀬百
 ['term_other_{slug}', {
   name: { kanji: '用語', hiragana: 'ようご' },
   description: `「${TITLE}」に続く説明文`,
-  releaseOriginalMainChapter: number | undefined,
-  releaseOriginalMainComicsVolume: number | undefined,
-  releaseOriginalSpinoffChapter: number | undefined,
-  releaseAnimeSeason: number | undefined,
-  releaseAnimeEpisode: number | undefined,
+  releaseOriginalMainEpisodeId: 'episode_main_{n}' | undefined,
+  releaseOriginalMainVolumeId: 'volume_main_{n}' | undefined,
+  releaseOriginalSpinoffEpisodeId: 'episode_spinoff_{n}' | undefined,
+  releaseAnimeSeasonId: 'anime_season_{n}' | undefined,
+  releaseAnimeEpisodeId: 'anime_episode_{n}' | undefined,
 }],
 ```
 
 `description` には `「${TITLE}」` から始まる説明文を設定する（`TITLE` は `@data/meta` からimportする）。発売情報が未設定の用語は、設定されるまで常に辞書に含める。
 
+#### 話テンプレート:
+
+```typescript
+['episode_{main|spinoff}_{n}', {
+  workId: 'work_main_hyakkano' | 'work_spinoff_rentaro_family_no_family_no_nichijou',
+  label: '第{n}話' | '番外編',
+  title: '話タイトル' | undefined,
+  publishedAt: [year, month, day] | undefined,
+}],
+```
+
+- `label` は表示用の文字列。数値の話数は持たない。
+- `publishedAt` は少年ジャンプ＋の公開日。未公開の話は `undefined`。
+- 番外編は `episode_main_extra_*` / `episode_spinoff_extra_*` に追加する。単行本収録の番外編は収録巻の発売日を `publishedAt` とする。
+
+#### 単行本テンプレート:
+
+```typescript
+['volume_main_{n}', {
+  workId: 'work_main_hyakkano',
+  label: '第{n}巻',
+  title: `${TITLE} {n}`,
+  publishedAt: [year, month, day] | undefined,
+  isbn: '978-...' | undefined,
+  episodeIds: ['episode_main_...'] | undefined,
+}],
+```
+
+- `episodeIds` には収録話のIDを収録順に並べる。未収録話は含めない。
+
+#### アニメシーズン・各話テンプレート:
+
+```typescript
+['anime_season_{n}', {
+  workId: 'work_main_hyakkano',
+  label: '第{n}期',
+  startDate: [year, month, day] | undefined,
+  endDate: [year, month, day] | undefined,
+}],
+['anime_episode_{n}', {
+  seasonId: 'anime_season_{n}',
+  label: '第{n}話',
+  title: 'サブタイトル' | undefined,
+  airedAt: [year, month, day] | undefined,
+}],
+```
+
 ### 4. IME辞書の更新履歴を更新
 
-`src/pages/ime-dict/index.tsx` の `updateLogs`（IME辞書ページの更新履歴）に、今回の追加を反映する:
+`src/features/ime-dict/updateLogs.ts` の `IME_DICT_UPDATE_LOGS`（IME辞書ページの更新履歴）に、今回の追加を反映する:
 
 - **日時**: 作業日（データ追加日）に更新する
 - **話数**: 今回カバーした最新話に更新する（例: `${TITLE_SPINOFF} 第11話までに登場した用語に対応`）
@@ -207,5 +265,10 @@ const updateLogs: UpdateLog[] = [
 - **省略ではなくundefined**: オプショナルなフィールドは省略せず明示的に `undefined` を設定する。
 - **順序**: 配列の末尾に追加。彼女の場合は girlfriendNumber 順を維持。
 - **声優参照**: `seiyuuAnimeIds` は `data/seiyuus/anime.ts`、`seiyuuVoiceDramaIds` は `data/seiyuus/voice-drama.ts` に存在するIDを参照すること。ボイスドラマ声優は該当するキャラクターのみ設定する（省略可）。
-- **リリース話数は実公開に合わせる**: `data/meta.ts` の `JUMP_PLUS_RELEASE_MAIN_CHAPTER` / `JUMP_PLUS_RELEASE_SPINOFF_CHAPTER` は、ジャンプ＋で実際に公開済みの話数を表す。未公開話のデータを追加する場合でもこれらの定数は更新しない（公開状況はユーザーが管理しており、更新指示があったときのみ変更する）。
+- **登場話・巻はID参照**: `releaseOriginalMainEpisodeId` / `releaseOriginalMainVolumeId` / `releaseOriginalSpinoffEpisodeId` / `releaseAnimeSeasonId` / `releaseAnimeEpisodeId` を使用する。数値の話数・巻数フィールドは存在しない。
+- **番外編の参照**: 小数点表記だった番外編は `episode_main_extra_*` として登録し、登場話として参照する（例: 第41.5話 → `episode_main_extra_5`）。
+- **公開日**: `Episode.publishedAt` は少年ジャンプ＋の公開日。未公開の話は `undefined` にする。ジャンプ＋公開判定は当面この有無で行うため、未公開話を追加するときは `publishedAt` を入れない。
+- **話数表記**: `Episode.label` / `Volume.label` / `AnimeEpisode.label` は表示用の任意文字列（例: `第1話`, `番外編`, `第1巻`, `第1期`）。数値に変換できることを前提にしない。
+- **自動更新PR**: 話データの自動更新PR（`automation/episodes-*`）が開いている場合は、そのPRブランチで該当話の用語・キャラクターを追加してコミットし、PRを取り込む。
+- **重複ID**: データの公開には `defineEntries` を使用する。同じコレクション内でIDが重複すると実行時にエラーになる。
 - **型安全性**: ファイル末尾の `as const satisfies DataEntries<...>` により、TypeScriptが構造エラーを検出する。
