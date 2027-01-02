@@ -275,8 +275,8 @@ importers:
         specifier: 17.15.1
         version: 17.15.1
       googleapis:
-        specifier: 190.0.0
-        version: 190.0.0(supports-color@11.0.0)
+        specifier: 191.0.0
+        version: 191.0.0(supports-color@11.0.0)
       jiti:
         specifier: 2.7.0
         version: 2.7.0
@@ -2921,8 +2921,8 @@ packages:
     resolution: {integrity: sha512-IyNrnXE17Xw/Vye1sl+A3e54ecmxzXTY4rmhWEzggLMnzwMaaO7mmRT1fZHtJCBfecvFk/7Oan90Rn5Zr9K4pg==}
     engines: {node: '>=22'}
 
-  googleapis@190.0.0:
-    resolution: {integrity: sha512-/1dTKpv9epj6RPMsrlKdyNtby1flh+d39rCWYCU+6bY4RHgZUPYB+B9cRKYsBqqTWyfBkHum0NCthIWJROcUjw==}
+  googleapis@191.0.0:
+    resolution: {integrity: sha512-Zf0oyCPWJAk3x0BWamOnlwp5BVNIaE2BNlxq0M4wNgCy0F6YbPj+8cl6xc7EdFsf/SKmO52S9Juo9jNahAuI1Q==}
     engines: {node: '>=22.0.0'}
 
   gopd@1.2.0:
@@ -7290,7 +7290,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  googleapis@190.0.0(supports-color@11.0.0):
+  googleapis@191.0.0(supports-color@11.0.0):
     dependencies:
       google-auth-library: 11.4.1(supports-color@11.0.0)
       googleapis-common: 9.4.2(supports-color@11.0.0)
